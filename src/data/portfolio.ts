@@ -29,34 +29,39 @@ export const PORTRAIT_TAGS = [
 
 export const SERVICES: string[] = [
   "Application Development",
-  "Web Development",
-  "Web Design",
-  "Android Development",
-  "Cloud Management",
-  "Database Development",
-  "Mobile Application Development",
   "SaaS Development",
+  "Web Development",
+  "Database Development",
+  "Web Design",
+  "Cloud Management",
+  "Mobile Application Development",
   "Software Testing",
+  "Android Development",
   "Backup & Recovery Systems",
 ];
 
-export const CORE_TECHNOLOGIES: string[] = [
-  "TypeScript",
-  "Next.js",
-  "React",
-  "Node.js",
-  "PostgreSQL",
-  "Redis",
-  "Python",
-  "Flutter",
-  "React Native",
-  "Machine Learning",
-  "scikit-learn",
-  "Random Forest",
-  "Pandas",
-  "Docker",
-  "CI/CD",
-  "Linux Systems",
+export interface TechRow {
+  group: string;
+  items: string;
+}
+
+export const TECHNOLOGY_GROUPS: TechRow[] = [
+  {
+    group: "Frontend & Mobile",
+    items: "TypeScript, Next.js, React, Flutter, React Native",
+  },
+  {
+    group: "Backend & Data",
+    items: "Node.js, PostgreSQL, Redis, Python",
+  },
+  {
+    group: "Machine Learning",
+    items: "Random Forest, scikit-learn, Pandas, Model Building",
+  },
+  {
+    group: "Infrastructure",
+    items: "Docker, CI/CD, Linux Systems",
+  },
 ];
 
 export interface ProjectItem {

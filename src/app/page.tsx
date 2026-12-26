@@ -2,13 +2,13 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
-  CORE_TECHNOLOGIES,
   EDUCATION,
   EXPERIENCE,
   PERSON,
   PORTRAIT_TAGS,
   RESUME,
   SERVICES,
+  TECHNOLOGY_GROUPS,
 } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -89,27 +89,31 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="capabilities-band" aria-label="Services and technologies">
-              <div className="capability-col">
+            <div
+              className="capabilities-band"
+              aria-label="Services and technologies"
+            >
+              <div className="capability-panel">
                 <h2 className="capability-heading">Services</h2>
-                <ul className="tech-grid">
+                <ul className="services-grid">
                   {SERVICES.map((service) => (
-                    <li key={service} className="tech-item">
+                    <li key={service} className="service-item">
                       {service}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="capability-col">
+              <div className="capability-panel">
                 <h2 className="capability-heading">Technologies</h2>
-                <ul className="tech-grid">
-                  {CORE_TECHNOLOGIES.map((tech) => (
-                    <li key={tech} className="tech-item">
-                      {tech}
-                    </li>
+                <dl className="tech-ledger">
+                  {TECHNOLOGY_GROUPS.map((row) => (
+                    <div key={row.group} className="tech-ledger-row">
+                      <dt>{row.group}</dt>
+                      <dd>{row.items}</dd>
+                    </div>
                   ))}
-                </ul>
+                </dl>
               </div>
             </div>
           </div>
