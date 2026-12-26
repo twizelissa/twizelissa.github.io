@@ -13,7 +13,7 @@ export function CaseStudiesShowcase() {
       <div
         className="case-tabs"
         role="tablist"
-        aria-label="Production case studies"
+        aria-label="Engineering case studies"
       >
         {CASE_STUDIES.map((study) => {
           const isActive = study.id === current.id;
@@ -39,17 +39,47 @@ export function CaseStudiesShowcase() {
         role="tabpanel"
         id={`case-panel-${current.id}`}
         aria-labelledby={`case-tab-${current.id}`}
-        className="case-panel"
+        className={
+          current.image ? "case-panel" : "case-panel case-panel-single"
+        }
       >
-        <div className="case-media">
-          <img
-            src={current.image}
-            alt={current.imageAlt}
-            width={1344}
-            height={756}
-            className="case-img"
-          />
-        </div>
+        {current.image && (
+          <div className="case-media-col">
+            <div className="case-media">
+              <img
+                src={current.image}
+                alt={current.imageAlt ?? current.title}
+                width={1344}
+                height={756}
+                className="case-img"
+              />
+            </div>
+
+            <div className="case-stack-wrap" aria-label="Technologies used">
+              <div className="case-stack-label">Technologies used</div>
+              <ul className="tech-grid">
+                {current.stack.map((tech) => (
+                  <li key={tech} className="tech-item">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {current.liveUrl && (
+              <div className="case-live-row">
+                <a
+                  href={current.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  Visit {current.liveLabel} ↗
+                </a>
+              </div>
+            )}
+          </div>
+        )}
 
         <div className="case-body">
           <div className="case-meta tabular">
@@ -58,26 +88,49 @@ export function CaseStudiesShowcase() {
           </div>
 
           <h3 className="case-title">{current.title}</h3>
-          <p className="case-metric">{current.metric}</p>
+          <p className="case-role">{current.role}</p>
+          <p className="case-metric">{current.headlineResult}</p>
 
           <dl className="case-specs">
             <div className="case-spec-row">
-              <dt>Challenge</dt>
+              <dt>The problem</dt>
               <dd>{current.problem}</dd>
             </div>
             <div className="case-spec-row">
-              <dt>Architecture</dt>
-              <dd>{current.architecture}</dd>
+              <dt>What I built</dt>
+              <dd>{current.whatIBuilt}</dd>
             </div>
             <div className="case-spec-row">
-              <dt>Outcome</dt>
-              <dd>{current.outcome}</dd>
+              <dt>Hard decision</dt>
+              <dd>{current.hardDecision}</dd>
             </div>
             <div className="case-spec-row">
-              <dt>Stack</dt>
-              <dd>{current.stack}</dd>
+              <dt>The result</dt>
+              <dd>{current.result}</dd>
             </div>
           </dl>
+
+          {!current.image && (
+            <div className="case-footer-meta">
+              <ul className="tech-grid" aria-label="Technologies used">
+                {current.stack.map((tech) => (
+                  <li key={tech} className="tech-item">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
+              {current.liveUrl && (
+                <a
+                  href={current.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  Visit {current.liveLabel} ↗
+                </a>
+              )}
+            </div>
+          )}
         </div>
       </article>
     </div>

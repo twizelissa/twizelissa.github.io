@@ -3,12 +3,14 @@ import { CaseStudiesShowcase } from "@/components/CaseStudiesShowcase";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
-  CAPABILITIES,
+  ABOUT,
   EDUCATION,
   EXPERIENCE,
+  HERO_STACK,
   PERSON,
   PROOF_METRICS,
   RESUME,
+  SKILL_GROUPS,
 } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -21,21 +23,32 @@ export default function HomePage() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy">
-                <h1 id="hero-heading">
-                  Full-stack software{" "}
-                  <span className="editorial-mark">built to hold up</span>{" "}
-                  across borders.
-                </h1>
+                <h1 id="hero-heading">{PERSON.name}</h1>
 
-                <p className="hero-lead">{PERSON.summary}</p>
-                <p className="hero-note">{PERSON.availabilityNote}</p>
+                <p className="hero-role">
+                  {PERSON.role} shipping products{" "}
+                  <span className="editorial-mark">from idea to production</span>.
+                </p>
+
+                <p className="hero-lead">{PERSON.heroPitch}</p>
+
+                <div className="hero-stack-block" aria-label="Core technologies">
+                  <div className="hero-stack-label">Core technologies</div>
+                  <ul className="tech-grid">
+                    {HERO_STACK.map((tech) => (
+                      <li key={tech} className="tech-item">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
 
                 <div className="hero-actions">
-                  <a href={RESUME.href} download className="btn btn-primary">
-                    {RESUME.label}
+                  <a href="#work" className="btn btn-primary">
+                    View Case Studies
                   </a>
-                  <a href="#work" className="btn btn-secondary">
-                    Inspect case studies
+                  <a href={RESUME.href} download className="btn btn-secondary">
+                    {RESUME.label}
                   </a>
                 </div>
 
@@ -74,13 +87,12 @@ export default function HomePage() {
                   />
                 </div>
                 <figcaption className="portrait-caption">
-                  Elissa Twizeyimana, Full-Stack Software Engineer based in
-                  Kigali, Rwanda.
+                  {PERSON.availabilityLine}
                 </figcaption>
               </figure>
             </div>
 
-            <dl className="metrics-ledger" aria-label="Verified engineering outcomes">
+            <dl className="metrics-ledger" aria-label="Production results">
               {PROOF_METRICS.map((metric) => (
                 <div key={metric.label} className="metric-cell">
                   <dt className="metric-label">{metric.label}</dt>
@@ -99,11 +111,10 @@ export default function HomePage() {
         >
           <div className="container">
             <div className="section-intro">
-              <h2 id="work-heading">Systems shipped to production</h2>
+              <h2 id="work-heading">Case studies</h2>
               <p className="section-lead">
-                Three recent production engagements spanning financial ledgers,
-                municipal digital identity in Japan, and multi-hospital
-                operations.
+                Four real production builds showing the problem, my exact role,
+                one hard engineering decision, and the outcome.
               </p>
             </div>
 
@@ -118,11 +129,11 @@ export default function HomePage() {
         >
           <div className="container">
             <div className="section-intro">
-              <h2 id="projects-heading">Selected projects</h2>
+              <h2 id="projects-heading">Live products and projects</h2>
               <p className="section-lead">
-                Independent and client-backed products built from database
-                schema to browser UI, starting with OpportunitiesPlate,
-                FraudShield AI, and Ikirezi.
+                Shipped web, AI, and mobile applications you can open and test
+                right now, starting with OpportunitiesPlate, FraudShield AI, and
+                Ikirezi.
               </p>
             </div>
 
@@ -131,68 +142,85 @@ export default function HomePage() {
         </section>
 
         <section
-          id="experience"
+          id="skills"
           className="section section-tinted"
-          aria-labelledby="experience-heading"
+          aria-labelledby="skills-heading"
         >
           <div className="container">
             <div className="section-intro">
-              <h2 id="experience-heading">Work experience</h2>
+              <h2 id="skills-heading">Technologies I work with</h2>
               <p className="section-lead">
-                More than three years delivering remote production software for
-                startups, enterprise clients in Japan, and regional healthcare
-                teams.
+                Production stack grouped by layer, from browser interfaces and
+                multi-tenant APIs to ML pipelines and CI/CD.
               </p>
             </div>
 
-            <div className="ledger-list">
-              {EXPERIENCE.map((item) => (
-                <article
-                  key={`${item.company}-${item.period}`}
-                  className="ledger-row"
-                >
-                  <div className="ledger-aside">
-                    <div className="ledger-period tabular">{item.period}</div>
-                    <div className="ledger-location">{item.location}</div>
-                  </div>
-
-                  <div className="ledger-main">
-                    <h3>{item.role}</h3>
-                    <div className="ledger-org">{item.company}</div>
-                    <p className="ledger-summary">{item.summary}</p>
-                    <ul className="ledger-bullets">
-                      {item.highlights.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
-                      ))}
-                    </ul>
-                  </div>
-                </article>
+            <div className="skills-grid">
+              {SKILL_GROUPS.map((group) => (
+                <div key={group.domain} className="skill-group">
+                  <h3>{group.domain}</h3>
+                  <p className="skill-note">{group.note}</p>
+                  <ul className="tech-grid">
+                    {group.items.map((tech) => (
+                      <li key={tech} className="tech-item">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               ))}
             </div>
+          </div>
+        </section>
 
-            <div className="subsection" aria-labelledby="capabilities-heading">
-              <h2 id="capabilities-heading" className="subsection-heading">
-                Technical capabilities
+        <section
+          id="experience"
+          className="section"
+          aria-labelledby="experience-heading"
+        >
+          <div className="container">
+            <div className="about-block">
+              <h2 id="about-heading">{ABOUT.heading}</h2>
+              <div className="about-copy">
+                {ABOUT.paragraphs.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </div>
+
+            <div className="subsection">
+              <h2 id="experience-heading" className="subsection-heading">
+                Work experience
               </h2>
 
               <div className="ledger-list">
-                {CAPABILITIES.map((row) => (
-                  <div key={row.domain} className="ledger-row">
+                {EXPERIENCE.map((item) => (
+                  <article
+                    key={`${item.company}-${item.period}`}
+                    className="ledger-row"
+                  >
                     <div className="ledger-aside">
-                      <h3 className="capability-domain">{row.domain}</h3>
+                      <div className="ledger-period tabular">{item.period}</div>
+                      <div className="ledger-location">{item.location}</div>
                     </div>
+
                     <div className="ledger-main">
-                      <p className="capability-tech">{row.technologies}</p>
-                      <p className="capability-focus">{row.focus}</p>
+                      <h3>{item.role}</h3>
+                      <div className="ledger-org">{item.company}</div>
+                      <ul className="ledger-bullets">
+                        {item.highlights.map((bullet) => (
+                          <li key={bullet}>{bullet}</li>
+                        ))}
+                      </ul>
                     </div>
-                  </div>
+                  </article>
                 ))}
               </div>
             </div>
 
             <div className="subsection" aria-labelledby="education-heading">
               <h2 id="education-heading" className="subsection-heading">
-                Education and leadership
+                Education
               </h2>
 
               <div className="ledger-list">
@@ -215,21 +243,21 @@ export default function HomePage() {
 
         <section
           id="contact"
-          className="section"
+          className="section section-tinted"
           aria-labelledby="contact-heading"
         >
           <div className="container">
             <div className="contact-grid">
               <div className="contact-main">
                 <h2 id="contact-heading">
-                  Ready to join your{" "}
-                  <span className="editorial-mark">engineering team</span>.
+                  Need an engineer{" "}
+                  <span className="editorial-mark">who ships</span>?
                 </h2>
                 <p className="contact-lead">
-                  I am open to full-time remote and long-term contract roles
-                  across Full-Stack, Backend, and Frontend engineering. I can
-                  start immediately and contract smoothly via Deel, Wise,
-                  Payoneer, or direct bank transfer.
+                  Open to full-time remote and long-term contract roles across
+                  Full-Stack, Backend, and Frontend engineering. I can start
+                  immediately and work smoothly via Deel, Wise, Payoneer, or
+                  direct bank transfer.
                 </p>
 
                 <div className="hero-actions">
@@ -272,6 +300,19 @@ export default function HomePage() {
                       className="text-link"
                     >
                       {PERSON.linkedinLabel} ↗
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact-row">
+                  <dt>Domari</dt>
+                  <dd>
+                    <a
+                      href={PERSON.domariUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      {PERSON.domariLabel} ↗
                     </a>
                   </dd>
                 </div>

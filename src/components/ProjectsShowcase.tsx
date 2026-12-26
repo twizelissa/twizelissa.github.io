@@ -57,12 +57,18 @@ export function ProjectsShowcase() {
 
           <div className="project-featured-side">
             <div className="project-detail-block">
-              <span className="project-detail-label">Outcome</span>
+              <span className="project-detail-label">Impact</span>
               <p>{featured.impact}</p>
             </div>
             <div className="project-detail-block">
               <span className="project-detail-label">Stack</span>
-              <p>{featured.stack}</p>
+              <ul className="tech-grid">
+                {featured.stack.map((tech) => (
+                  <li key={tech} className="tech-item">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </div>
             {featured.url && (
               <a
@@ -71,7 +77,7 @@ export function ProjectsShowcase() {
                 rel="noopener noreferrer"
                 className="text-link"
               >
-                View on {featured.urlLabel} ↗
+                Visit {featured.urlLabel} ↗
               </a>
             )}
           </div>
@@ -97,14 +103,20 @@ export function ProjectsShowcase() {
                     rel="noopener noreferrer"
                     className="text-link"
                   >
-                    {project.urlLabel} ↗
+                    Live site ↗
                   </a>
                 )}
               </div>
 
+              <p className="project-tagline-sm">{project.tagline}</p>
               <p className="project-desc">{project.description}</p>
-              <p className="project-impact">{project.impact}</p>
-              <p className="project-stack">{project.stack}</p>
+              <ul className="tech-grid" aria-label={`${project.title} stack`}>
+                {project.stack.map((tech) => (
+                  <li key={tech} className="tech-item">
+                    {tech}
+                  </li>
+                ))}
+              </ul>
             </article>
           ))}
         </div>

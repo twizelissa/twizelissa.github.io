@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import { PERSON, RESUME } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { href: "#work", label: "Work" },
+  { href: "#work", label: "Case Studies" },
   { href: "#projects", label: "Projects" },
+  { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
 ];
