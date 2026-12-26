@@ -46,11 +46,17 @@ export const CORE_TECHNOLOGIES: string[] = [
   "React",
   "Node.js",
   "PostgreSQL",
-  "Python",
   "Redis",
+  "Python",
+  "Flutter",
   "React Native",
+  "Machine Learning",
+  "scikit-learn",
+  "Random Forest",
+  "Pandas",
   "Docker",
-  "GitHub Actions",
+  "CI/CD",
+  "Linux Systems",
 ];
 
 export interface ProjectItem {
