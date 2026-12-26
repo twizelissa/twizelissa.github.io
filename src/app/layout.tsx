@@ -11,32 +11,66 @@ const radioCanadaBig = localFont({
   preload: true,
 });
 
+const newsreaderItalic = localFont({
+  src: "../../public/fonts/newsreader-italic.woff2",
+  weight: "400 600",
+  style: "italic",
+  display: "swap",
+  variable: "--font-serif-loaded",
+  preload: true,
+});
+
+const ibmPlexMono = localFont({
+  src: [
+    {
+      path: "../../public/fonts/ibm-plex-mono-400.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../../public/fonts/ibm-plex-mono-500.woff2",
+      weight: "500",
+      style: "normal",
+    },
+  ],
+  display: "swap",
+  variable: "--font-mono-loaded",
+  preload: true,
+});
+
 export const metadata: Metadata = {
   title: "Elissa Twizeyimana | Full-Stack Software Engineer",
   description:
-    "Full-Stack Software Engineer building reliable web apps, secure backends, and clean APIs with Next.js, React, TypeScript, Node.js, Python, and PostgreSQL.",
+    "Full-Stack Software Engineer shipping production fintech, civic, and healthcare systems across Japan and Africa with Next.js, React, TypeScript, Node.js, Python, and PostgreSQL.",
   metadataBase: new URL("https://twizelissa.github.io"),
   openGraph: {
     title: "Elissa Twizeyimana | Full-Stack Software Engineer",
     description:
-      "Building reliable web apps, secure backends, and clean APIs. 3+ years shipping production software across Japan and Africa.",
+      "3+ years shipping production systems across Japan and Africa: SHA-256 financial ledgers, Kyoto City civic apps, and ~50-hospital healthcare platforms.",
     type: "website",
     locale: "en_US",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "Elissa Twizeyimana Portfolio" }],
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Elissa Twizeyimana, Full-Stack Software Engineer",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Elissa Twizeyimana | Full-Stack Software Engineer",
     description:
-      "Building reliable web apps, secure backends, and clean APIs with Next.js, React, TypeScript, Node.js, Python, and PostgreSQL.",
+      "Full-Stack Software Engineer building production fintech, civic, and AI systems with Next.js, TypeScript, Node.js, and PostgreSQL.",
     images: ["/og-image.png"],
   },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0B0C10" },
-    { media: "(prefers-color-scheme: light)", color: "#F6F9FD" },
+    { media: "(prefers-color-scheme: dark)", color: "#07090F" },
+    { media: "(prefers-color-scheme: light)", color: "#F6F8FC" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -60,7 +94,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" data-theme="dark" suppressHydrationWarning className={radioCanadaBig.variable}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${radioCanadaBig.variable} ${newsreaderItalic.variable} ${ibmPlexMono.variable}`}
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>

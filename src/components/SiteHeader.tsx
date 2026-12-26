@@ -2,13 +2,13 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { PERSON } from "@/data/portfolio";
+import { PERSON, RESUME } from "@/data/portfolio";
 
 const NAV_ITEMS = [
-  { href: "#about", label: "About" },
+  { href: "#work", label: "Case Studies" },
+  { href: "#projects", label: "Projects" },
   { href: "#skills", label: "Skills" },
   { href: "#experience", label: "Experience" },
-  { href: "#projects", label: "Projects" },
   { href: "#contact", label: "Contact" },
 ];
 
@@ -45,8 +45,11 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
           className="wordmark"
           aria-current={isHome ? "page" : undefined}
         >
-          {PERSON.wordmark}
-          <span className="wordmark-dot">.</span>
+          <span className="wordmark-mark" aria-hidden="true" />
+          <span>
+            {PERSON.wordmark}
+            <span className="wordmark-dot">.</span>
+          </span>
         </Link>
 
         <div className="header-right">
@@ -62,6 +65,10 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
             ))}
           </nav>
 
+          <a href={RESUME.href} download className="header-cv-btn mono">
+            Resume ↓
+          </a>
+
           <button
             type="button"
             className="theme-btn"
@@ -72,8 +79,8 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
           >
             {theme === "dark" ? (
               <svg
-                width="16"
-                height="16"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
@@ -87,8 +94,8 @@ export function SiteHeader({ isHome = true }: { isHome?: boolean }) {
               </svg>
             ) : (
               <svg
-                width="16"
-                height="16"
+                width="15"
+                height="15"
                 viewBox="0 0 24 24"
                 fill="none"
                 stroke="currentColor"
