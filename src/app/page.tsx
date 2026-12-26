@@ -21,10 +21,10 @@ export default function HomePage() {
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy">
-                <h1 id="hero-heading">
-                  Need an engineer{" "}
-                  <span className="editorial-mark">who ships?</span> Meet{" "}
-                  {PERSON.name}.
+                <h1 id="hero-heading" className="hero-title">
+                  <span className="hero-title-lead">Need an engineer who</span>{" "}
+                  <span className="editorial-mark hero-title-ships">ships?</span>
+                  <span className="hero-title-name">Meet {PERSON.name}.</span>
                 </h1>
 
                 <p className="hero-subtitle">{PERSON.subtitle}</p>
