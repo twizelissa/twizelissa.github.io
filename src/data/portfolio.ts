@@ -11,7 +11,7 @@ export const PERSON = {
   domariUrl: "https://domarilabs.tech",
   domariLabel: "domarilabs.tech",
   subtitle:
-    "From idea to product, with nearly 6 years of experience building software.",
+    "From idea to product, with nearly 6 years of experience building software products.",
 } as const;
 
 export const RESUME = {
