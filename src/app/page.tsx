@@ -1,5 +1,4 @@
 import { SiteHeader } from "@/components/SiteHeader";
-import { CaseStudiesShowcase } from "@/components/CaseStudiesShowcase";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
 import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
@@ -101,26 +100,13 @@ export default function HomePage() {
         </section>
 
         <section
-          id="work"
-          className="section section-tinted"
-          aria-labelledby="work-heading"
-        >
-          <div className="container">
-            <h2 id="work-heading" className="section-heading">
-              Selected work
-            </h2>
-            <CaseStudiesShowcase />
-          </div>
-        </section>
-
-        <section
           id="projects"
-          className="section"
+          className="section section-tinted"
           aria-labelledby="projects-heading"
         >
           <div className="container">
             <h2 id="projects-heading" className="section-heading">
-              Live products
+              Projects
             </h2>
             <ProjectsShowcase />
           </div>
@@ -128,7 +114,7 @@ export default function HomePage() {
 
         <section
           id="experience"
-          className="section section-tinted"
+          className="section"
           aria-labelledby="experience-heading"
         >
           <div className="container">
@@ -146,7 +132,11 @@ export default function HomePage() {
                   <div className="ledger-main">
                     <h3>{item.role}</h3>
                     <div className="ledger-org">{item.company}</div>
-                    <p className="ledger-summary">{item.summary}</p>
+                    <ul className="ledger-bullets">
+                      {item.highlights.map((point) => (
+                        <li key={point}>{point}</li>
+                      ))}
+                    </ul>
                   </div>
                 </article>
               ))}
@@ -175,7 +165,7 @@ export default function HomePage() {
 
         <section
           id="contact"
-          className="section"
+          className="section section-tinted"
           aria-labelledby="contact-heading"
         >
           <div className="container contact-grid">

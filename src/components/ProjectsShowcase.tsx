@@ -14,14 +14,16 @@ export function ProjectsShowcase() {
 
         <div className="project-featured-side">
           <div className="project-stack">{featured.stack}</div>
-          <a
-            href={featured.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-link"
-          >
-            {featured.urlLabel} ↗
-          </a>
+          {featured.url && (
+            <a
+              href={featured.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link"
+            >
+              {featured.urlLabel} ↗
+            </a>
+          )}
         </div>
       </article>
 
@@ -33,14 +35,16 @@ export function ProjectsShowcase() {
                 <div className="project-cat">{project.category}</div>
                 <h3>{project.title}</h3>
               </div>
-              <a
-                href={project.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-link"
-              >
-                Visit ↗
-              </a>
+              {project.url && (
+                <a
+                  href={project.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  Visit ↗
+                </a>
+              )}
             </div>
 
             <p className="project-desc">{project.description}</p>

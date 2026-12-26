@@ -40,81 +40,13 @@ export const CORE_TECHNOLOGIES: string[] = [
   "GitHub Actions",
 ];
 
-export interface CaseStudy {
-  id: string;
-  tabLabel: string;
-  organization: string;
-  period: string;
-  title: string;
-  image: string;
-  imageAlt: string;
-  problem: string;
-  decision: string;
-  result: string;
-  stack: string;
-}
-
-export const CASE_STUDIES: CaseStudy[] = [
-  {
-    id: "ledger",
-    tabLabel: "Payment Ledger & POS",
-    organization: "Lajik Tech",
-    period: "Sep 2026 to Dec 2026",
-    title: "Multi-tenant payment backend and bilingual real-time POS",
-    image: "/images/case-ledger.webp",
-    imageAlt:
-      "Dark stone and brushed steel interlocking blocks pinned by a cobalt fastener, representing a hash-chained financial ledger",
-    problem:
-      "Multi-branch hospitality operators needed instant shop onboarding, English and Arabic (RTL) dashboards, and strict accounting without overdrafts or balance drift on crashes.",
-    decision:
-      "Used an append-only SHA-256 hash-chained double-entry ledger inside PostgreSQL transactions with tenant-isolated RBAC, Argon2id, encrypted TOTP 2FA, Redis sessions, and live SSE streaming.",
-    result:
-      "Shipped 4 localized role dashboards and verified zero balance corruption across 5,000 automated crash-recovery test runs.",
-    stack: "TypeScript, Next.js, Node.js, PostgreSQL, Redis, SSE, SHA-256, RTL",
-  },
-  {
-    id: "kyoto",
-    tabLabel: "Kyoto Smart ID",
-    organization: "Domari Ltd (Japan Partner)",
-    period: "Nov 2025 to Present",
-    title: "Japanese municipal resident portal for Kyoto City",
-    image: "/images/case-kyoto.webp",
-    imageAlt:
-      "Architectural concrete courtyard with a single cobalt beam, representing municipal digital infrastructure for Kyoto City",
-    problem:
-      "Kyoto City residents struggled with complex My Number Card paperwork rules, while releases had to ship cleanly across a 7-hour Kigali to Japan timezone gap.",
-    decision:
-      "Modeled municipal eligibility as a deterministic typed step-by-step flow in Next.js so residents get exact office checklists and partners can update Japanese copy safely.",
-    result:
-      "Delivered Kyoto Smart ID alongside internal QA/capacity tooling holding a 98% QA bar while mentoring 4 university interns.",
-    stack: "Next.js, React, TypeScript, Tailwind CSS, Python, SQL, GitHub Actions",
-  },
-  {
-    id: "healthcare",
-    tabLabel: "Hospital Network",
-    organization: "Elite-HYO-Group",
-    period: "May 2023 to Sep 2023",
-    title: "Clinical platform scaled to nearly 50 regional hospitals",
-    image: "/images/case-healthcare.webp",
-    imageAlt:
-      "Modular steel and frosted-glass grid with one cobalt node, representing connected regional hospitals",
-    problem:
-      "Regional hospitals needed reliable daily patient and administrative workflows that stayed responsive on variable clinic internet connections.",
-    decision:
-      "Built normalized PostgreSQL schemas and lean paginated Node.js REST endpoints backing a fast Next.js frontend with strict facility-level access control.",
-    result:
-      "Scaled smoothly across nearly 50 hospitals supporting more than 1,000 active clinicians and administrative staff.",
-    stack: "Next.js, React, TypeScript, Node.js, PostgreSQL, REST APIs",
-  },
-];
-
 export interface ProjectItem {
   title: string;
   category: string;
   description: string;
   stack: string;
-  url: string;
-  urlLabel: string;
+  url?: string;
+  urlLabel?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
@@ -146,6 +78,20 @@ export const PROJECTS: ProjectItem[] = [
     urlLabel: "ikirezi.tech",
   },
   {
+    title: "Kyoto Smart ID",
+    category: "Civic Web (Japan)",
+    description:
+      "Japanese-language web app for Kyoto City residents turning complex My Number Card rules into step-by-step office document checklists.",
+    stack: "Next.js, React, TypeScript, Tailwind CSS",
+  },
+  {
+    title: "Multi-Tenant Payment & POS Platform",
+    category: "Backend & Fintech",
+    description:
+      "English and Arabic (RTL) multi-shop POS system with tenant-isolated RBAC, encrypted TOTP 2FA, live SSE syncing, and a SHA-256 double-entry ledger verified across 5,000 crash-recovery runs.",
+    stack: "Next.js, Node.js, PostgreSQL, Redis, SSE, SHA-256",
+  },
+  {
     title: "Inzira Tourism Recommender",
     category: "Machine Learning",
     description:
@@ -169,7 +115,7 @@ export interface ExperienceItem {
   role: string;
   company: string;
   period: string;
-  summary: string;
+  highlights: string[];
 }
 
 export const EXPERIENCE: ExperienceItem[] = [
@@ -177,36 +123,44 @@ export const EXPERIENCE: ExperienceItem[] = [
     role: "Full-Stack Software Engineer (Contract)",
     company: "Lajik Tech, Kigali",
     period: "Sep 2026 to Dec 2026",
-    summary:
-      "Built the multi-tenant payment backend, SHA-256 ledger, TOTP 2FA security layer, and four English/Arabic (RTL) POS dashboards.",
+    highlights: [
+      "Architected a multi-tenant backend and 4 English/Arabic (RTL) role dashboards with automated shop self-signup.",
+      "Implemented Argon2id hashing, encrypted TOTP 2FA, Redis-backed JWT sessions, live SSE syncing, and a tamper-evident SHA-256 double-entry ledger tested across 5,000 crash-recovery runs.",
+    ],
   },
   {
     role: "Founding Software Engineer",
     company: "Domari Ltd, Kigali",
     period: "Nov 2025 to Present",
-    summary:
-      "Led Next.js architecture, Kyoto Smart ID delivery, technical SEO ranking Domari across Africa, CI/CD, and mentoring 4 university interns.",
+    highlights: [
+      "Shipped Kyoto Smart ID for a Japan municipal partner alongside an internal capacity and QA tracker maintaining a 98% QA bar.",
+      "Led Next.js technical SEO ranking Domari across Africa, built Python/SQL pipelines and GitHub Actions CI/CD, and mentored 4 university interns (ALU, UR, UNILAK).",
+    ],
   },
   {
     role: "Full-Stack Software Engineer",
     company: "Ready to Bloom, Japan (Remote)",
     period: "Sep 2023 to Nov 2025",
-    summary:
-      "Shipped 9 client apps across a 7-hour timezone gap, lifted sales 30% via Next.js SSR and technical SEO, led Toyota data pipelines, and built Okwi’s backend plus a solar Chart.js dashboard.",
+    highlights: [
+      "Rebuilt the company site and newsletter with Next.js SSR and technical SEO (+30% sales lift) and shipped 9 client apps remotely across a 7-hour timezone gap.",
+      "Led governed data pipelines for a Toyota engagement, built Okwi’s backend, a solar Chart.js dashboard, and React Native features.",
+    ],
   },
   {
     role: "Full-Stack Developer",
     company: "Elite-HYO-Group, Kigali",
     period: "May 2023 to Sep 2023",
-    summary:
-      "Built the Next.js frontend, Node.js APIs, and relational database scaled to nearly 50 hospitals and 1,000+ active users.",
+    highlights: [
+      "Built the Next.js frontend, Node.js REST APIs, and PostgreSQL schemas for a clinical platform scaled to nearly 50 hospitals and 1,000+ active users.",
+    ],
   },
   {
     role: "Full-Stack Developer Intern",
     company: "Andela, Kigali",
     period: "Feb 2023 to May 2023",
-    summary:
-      "Built React 18/TypeScript dashboards, Google Maps bus tracking, and a Node.js authentication API for the Phantom transit app.",
+    highlights: [
+      "Built React 18/TypeScript role dashboards, Google Maps bus tracking, and the Node.js authentication API for the Phantom public transport app.",
+    ],
   },
 ];
 
