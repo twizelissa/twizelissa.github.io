@@ -24,7 +24,7 @@ export default function HomePage() {
                 <h1 id="hero-heading" className="hero-title">
                   <span className="hero-title-lead">Need an engineer who</span>{" "}
                   <span className="editorial-mark hero-title-ships">ships?</span>
-                  <span className="hero-title-name">Meet {PERSON.name}.</span>
+                  <span className="hero-title-name">Meet Full-Stack Software Engineer {PERSON.name}.</span>
                 </h1>
 
                 <p className="hero-subtitle">{PERSON.subtitle}</p>
