@@ -11,18 +11,18 @@ export function CopyEmailButton({ email }: { email: string }) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
-      setCopied(false);
+      window.location.href = `mailto:${email}`;
     }
   }
 
   return (
     <button
       type="button"
-      className="btn btn-outline btn-sm"
+      className="btn btn-secondary"
       onClick={handleCopy}
-      style={{ alignSelf: "flex-start", minWidth: "140px" }}
+      aria-live="polite"
     >
-      {copied ? "Email copied" : "Copy email"}
+      {copied ? "Email copied" : "Copy email address"}
     </button>
   );
 }

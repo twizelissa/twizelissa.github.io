@@ -16,82 +16,99 @@ export function ProjectsShowcase() {
   const visible =
     filter === "All"
       ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter);
+      : PROJECTS.filter((project) => project.category === filter);
+
+  const [featured, ...rest] = visible;
 
   return (
-    <div>
-      <div className="filter-bar" role="tablist" aria-label="Filter shipped projects">
-        {FILTERS.map((f) => {
-          const active = filter === f;
-          const count =
-            f === "All"
-              ? PROJECTS.length
-              : PROJECTS.filter((p) => p.category === f).length;
+    <div className="projects-wrap">
+      <div
+        className="filter-bar"
+        role="group"
+        aria-label="Filter projects by category"
+      >
+        {FILTERS.map((item) => {
+          const active = item === filter;
           return (
             <button
-              key={f}
+              key={item}
               type="button"
-              role="tab"
-              aria-selected={active}
-              className={`filter-pill ${active ? "is-active" : ""}`}
-              onClick={() => setFilter(f)}
+              aria-pressed={active}
+              className={active ? "filter-btn filter-btn-active" : "filter-btn"}
+              onClick={() => setFilter(item)}
             >
-              <span>{f}</span>
-              <span className="filter-count mono tabular">{count}</span>
+              {item}
             </button>
           );
         })}
       </div>
 
-      <div className="projects-grid">
-        {visible.map((project, idx) => (
-          <article key={project.title} className="project-card">
-            <div className="project-top">
-              <div className="project-tags">
-                <span className="project-num mono">
-                  {String(idx + 1).padStart(2, "0")}
-                </span>
-                <span className="project-cat mono">{project.tag}</span>
+      {featured && (
+        <article className="project-featured">
+          <div className="project-featured-main">
+            <div className="project-meta tabular">
+              <span>{featured.category}</span>
+              <span>{featured.period}</span>
+            </div>
+            <h3>{featured.title}</h3>
+            <p className="project-tagline">{featured.tagline}</p>
+            <p className="project-desc">{featured.description}</p>
+          </div>
+
+          <div className="project-featured-side">
+            <div className="project-detail-block">
+              <span className="project-detail-label">Outcome</span>
+              <p>{featured.impact}</p>
+            </div>
+            <div className="project-detail-block">
+              <span className="project-detail-label">Stack</span>
+              <p>{featured.stack}</p>
+            </div>
+            {featured.url && (
+              <a
+                href={featured.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link"
+              >
+                View on {featured.urlLabel} ↗
+              </a>
+            )}
+          </div>
+        </article>
+      )}
+
+      {rest.length > 0 && (
+        <div className="project-list">
+          {rest.map((project) => (
+            <article key={project.title} className="project-row">
+              <div className="project-row-head">
+                <div>
+                  <div className="project-meta tabular">
+                    <span>{project.category}</span>
+                    <span>{project.period}</span>
+                  </div>
+                  <h3>{project.title}</h3>
+                </div>
+                {project.url && (
+                  <a
+                    href={project.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    {project.urlLabel} ↗
+                  </a>
+                )}
               </div>
-              {project.url && (
-                <a
-                  href={project.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-ext mono"
-                >
-                  Live ↗
-                </a>
-              )}
-            </div>
 
-            <h3 className="project-title">
-              {project.url ? (
-                <a href={project.url} target="_blank" rel="noopener noreferrer">
-                  {project.title}
-                </a>
-              ) : (
-                project.title
-              )}
-            </h3>
-
-            <p className="project-desc">{project.description}</p>
-
-            <div className="project-highlight">
-              <span className="highlight-dot" aria-hidden="true" />
-              <span>{project.highlight}</span>
-            </div>
-
-            <ul className="chip-row" aria-label={`${project.title} tech stack`}>
-              {project.stack.map((tech) => (
-                <li key={tech} className="mono-chip mono">
-                  {tech}
-                </li>
-              ))}
-            </ul>
-          </article>
-        ))}
-      </div>
+              <p className="project-desc">{project.description}</p>
+              <p className="project-impact">{project.impact}</p>
+              <p className="project-stack">{project.stack}</p>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

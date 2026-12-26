@@ -1,10 +1,9 @@
 import { SiteHeader } from "@/components/SiteHeader";
-import { CopyEmailButton } from "@/components/CopyEmailButton";
-import { LiveClockBadge } from "@/components/LiveClockBadge";
 import { CaseStudiesShowcase } from "@/components/CaseStudiesShowcase";
 import { ProjectsShowcase } from "@/components/ProjectsShowcase";
-import { RoleSkillsSwitcher } from "@/components/RoleSkillsSwitcher";
+import { CopyEmailButton } from "@/components/CopyEmailButton";
 import {
+  CAPABILITIES,
   EDUCATION,
   EXPERIENCE,
   PERSON,
@@ -18,34 +17,25 @@ export default function HomePage() {
       <SiteHeader isHome />
 
       <main id="main-content">
-        {/* Hero */}
         <section className="hero" aria-labelledby="hero-heading">
-          <div className="hero-bg-grid" aria-hidden="true" />
-          <div className="hero-bg-glow" aria-hidden="true" />
-
           <div className="container">
             <div className="hero-grid">
               <div className="hero-copy">
-                <LiveClockBadge />
-
-                <h1 id="hero-heading" className="hero-headline">
-                  Full-stack systems{" "}
-                  <em className="serif-accent">built to ship</em> across
-                  borders.
+                <h1 id="hero-heading">
+                  Full-stack software{" "}
+                  <span className="editorial-mark">built to hold up</span>{" "}
+                  across borders.
                 </h1>
 
-                <p className="hero-subtitle">
-                  <strong>{PERSON.name}</strong> · {PERSON.roleLine}
-                </p>
-
-                <p className="hero-summary">{PERSON.summary}</p>
+                <p className="hero-lead">{PERSON.summary}</p>
+                <p className="hero-note">{PERSON.availabilityNote}</p>
 
                 <div className="hero-actions">
-                  <a href="#work" className="btn btn-primary">
-                    Explore Case Studies →
+                  <a href={RESUME.href} download className="btn btn-primary">
+                    {RESUME.label}
                   </a>
-                  <a href="#contact" className="btn btn-outline">
-                    Hire / Contact Me
+                  <a href="#work" className="btn btn-secondary">
+                    Inspect case studies
                   </a>
                 </div>
 
@@ -54,7 +44,7 @@ export default function HomePage() {
                     href={PERSON.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-link mono"
+                    className="text-link"
                   >
                     GitHub ↗
                   </a>
@@ -62,93 +52,58 @@ export default function HomePage() {
                     href={PERSON.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-link mono"
+                    className="text-link"
                   >
                     LinkedIn ↗
                   </a>
-                  <a href={`mailto:${PERSON.email}`} className="text-link mono">
-                    Email ↗
-                  </a>
-                  <a href={RESUME.href} download className="text-link mono">
-                    Resume PDF ↓
+                  <a href={`mailto:${PERSON.email}`} className="text-link">
+                    {PERSON.email}
                   </a>
                 </div>
               </div>
 
-              <div
-                className="orbit-stage"
-                aria-label="Elissa Twizeyimana engineering profile"
-              >
-                <div className="portrait-aura" aria-hidden="true" />
-                <div
-                  className="orbit-ring orbit-ring-inner"
-                  aria-hidden="true"
-                />
-                <div
-                  className="orbit-ring orbit-ring-outer"
-                  aria-hidden="true"
-                />
-
-                <div className="portrait-frame">
+              <figure className="portrait-figure">
+                <div className="portrait-stage">
                   <img
                     src="/images/elissa-portrait.webp"
-                    alt="Portrait of Elissa Twizeyimana"
+                    alt="Portrait of Elissa Twizeyimana, Full-Stack Software Engineer"
                     width={618}
                     height={991}
                     fetchPriority="high"
+                    className="portrait-img"
                   />
-                  <div className="portrait-fade" aria-hidden="true" />
                 </div>
-
-                <div className="orbit-badges">
-                  <span className="orbit-pill orbit-pill-1">
-                    <span className="status-dot" aria-hidden="true" />
-                    SHA-256 Financial Ledgers
-                  </span>
-                  <span className="orbit-pill orbit-pill-2">
-                    <span className="pill-accent mono">JP</span>
-                    Kyoto City Portal
-                  </span>
-                  <span className="orbit-pill orbit-pill-3">
-                    <span className="pill-accent mono">~50</span>
-                    Hospitals Scaled
-                  </span>
-                  <span className="orbit-pill orbit-pill-4">
-                    <span className="pill-accent mono">RTL</span>
-                    Next.js &amp; Node.js
-                  </span>
-                </div>
-              </div>
+                <figcaption className="portrait-caption">
+                  Elissa Twizeyimana, Full-Stack Software Engineer based in
+                  Kigali, Rwanda.
+                </figcaption>
+              </figure>
             </div>
 
-            {/* Above-the-fold Proof Metrics Strip */}
-            <div className="proof-strip" aria-label="Verified engineering impact">
-              {PROOF_METRICS.map((m) => (
-                <div key={m.label} className="proof-cell">
-                  <div className="proof-value mono tabular">{m.value}</div>
-                  <div className="proof-label">{m.label}</div>
-                  <div className="proof-context">{m.context}</div>
+            <dl className="metrics-ledger" aria-label="Verified engineering outcomes">
+              {PROOF_METRICS.map((metric) => (
+                <div key={metric.label} className="metric-cell">
+                  <dt className="metric-label">{metric.label}</dt>
+                  <dd className="metric-value">{metric.value}</dd>
+                  <dd className="metric-detail">{metric.detail}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
         </section>
 
-        {/* Flagship Case Studies */}
-        <section id="work" className="section" aria-labelledby="work-heading">
+        <section
+          id="work"
+          className="section section-tinted"
+          aria-labelledby="work-heading"
+        >
           <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="section-tag mono">01 · Flagship Case Studies</div>
-                <h2 id="work-heading" className="section-heading">
-                  Architecture built for{" "}
-                  <em className="serif-accent">real scale</em>.
-                </h2>
-              </div>
+            <div className="section-intro">
+              <h2 id="work-heading">Systems shipped to production</h2>
               <p className="section-lead">
-                Deep dives into three production systems spanning cryptographic
-                fintech ledgers, Japanese civic software, and national healthcare
-                infrastructure.
+                Three recent production engagements spanning financial ledgers,
+                municipal digital identity in Japan, and multi-hospital
+                operations.
               </p>
             </div>
 
@@ -156,24 +111,18 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Shipped Products & Projects */}
         <section
           id="projects"
           className="section"
           aria-labelledby="projects-heading"
         >
           <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="section-tag mono">02 · Live Products</div>
-                <h2 id="projects-heading" className="section-heading">
-                  Shipped work you can{" "}
-                  <em className="serif-accent">open right now</em>.
-                </h2>
-              </div>
+            <div className="section-intro">
+              <h2 id="projects-heading">Selected projects</h2>
               <p className="section-lead">
-                Live web platforms, AI detectors, mobile payments, and ML tools
-                built for users across East Africa and global teams.
+                Independent and client-backed products built from database
+                schema to browser UI, starting with OpportunitiesPlate,
+                FraudShield AI, and Ikirezi.
               </p>
             </div>
 
@@ -181,180 +130,164 @@ export default function HomePage() {
           </div>
         </section>
 
-        {/* Technical Capabilities */}
-        <section id="skills" className="section" aria-labelledby="skills-heading">
-          <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="section-tag mono">03 · Technical Capabilities</div>
-                <h2 id="skills-heading" className="section-heading">
-                  Depth across the{" "}
-                  <em className="serif-accent">entire stack</em>.
-                </h2>
-              </div>
-              <p className="section-lead">
-                Explore my production tools across Full-Stack, Frontend, and
-                Backend engineering.
-              </p>
-            </div>
-
-            <RoleSkillsSwitcher />
-          </div>
-        </section>
-
-        {/* Professional Experience Timeline */}
         <section
           id="experience"
-          className="section"
+          className="section section-tinted"
           aria-labelledby="experience-heading"
         >
           <div className="container">
-            <div className="section-head">
-              <div>
-                <div className="section-tag mono">04 · Career Track</div>
-                <h2 id="experience-heading" className="section-heading">
-                  Production <em className="serif-accent">experience</em>.
-                </h2>
-              </div>
+            <div className="section-intro">
+              <h2 id="experience-heading">Work experience</h2>
               <p className="section-lead">
-                Consistent delivery across remote Japanese teams, fintech
-                contracts, national health systems, and founding engineering.
+                More than three years delivering remote production software for
+                startups, enterprise clients in Japan, and regional healthcare
+                teams.
               </p>
             </div>
 
-            <div className="timeline">
+            <div className="ledger-list">
               {EXPERIENCE.map((item) => (
                 <article
                   key={`${item.company}-${item.period}`}
-                  className="timeline-item"
+                  className="ledger-row"
                 >
-                  <div className="timeline-rail" aria-hidden="true">
-                    <span className="timeline-node" />
+                  <div className="ledger-aside">
+                    <div className="ledger-period tabular">{item.period}</div>
+                    <div className="ledger-location">{item.location}</div>
                   </div>
-                  <div className="exp-card">
-                    <div className="exp-head">
-                      <div>
-                        <h3>{item.role}</h3>
-                        <div className="exp-meta">
-                          <span className="exp-company">{item.company}</span>
-                          <span className="exp-loc">· {item.location}</span>
-                        </div>
-                      </div>
-                      <div className="exp-right">
-                        <span className="exp-period mono tabular">
-                          {item.period}
-                        </span>
-                        <span className="exp-badge mono">
-                          {item.impactBadge}
-                        </span>
-                      </div>
-                    </div>
 
-                    <ul className="exp-bullets">
-                      {item.bullets.map((bullet) => (
-                        <li key={bullet.slice(0, 28)}>{bullet}</li>
+                  <div className="ledger-main">
+                    <h3>{item.role}</h3>
+                    <div className="ledger-org">{item.company}</div>
+                    <p className="ledger-summary">{item.summary}</p>
+                    <ul className="ledger-bullets">
+                      {item.highlights.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
                       ))}
                     </ul>
                   </div>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
 
-        {/* Education & Recognition */}
-        <section
-          id="education"
-          className="section"
-          aria-labelledby="education-heading"
-        >
-          <div className="container">
-            <div className="section-tag mono">05 · Foundations</div>
-            <h2 id="education-heading" className="section-heading">
-              Education &amp; <em className="serif-accent">leadership</em>.
-            </h2>
+            <div className="subsection" aria-labelledby="capabilities-heading">
+              <h2 id="capabilities-heading" className="subsection-heading">
+                Technical capabilities
+              </h2>
 
-            <div className="edu-grid">
-              {EDUCATION.map((edu) => (
-                <article key={edu.degree} className="edu-card">
-                  <div className="edu-period mono tabular">{edu.period}</div>
-                  <h3>{edu.degree}</h3>
-                  <div className="edu-school">{edu.school}</div>
-                  <p className="edu-detail">{edu.detail}</p>
-                </article>
-              ))}
+              <div className="ledger-list">
+                {CAPABILITIES.map((row) => (
+                  <div key={row.domain} className="ledger-row">
+                    <div className="ledger-aside">
+                      <h3 className="capability-domain">{row.domain}</h3>
+                    </div>
+                    <div className="ledger-main">
+                      <p className="capability-tech">{row.technologies}</p>
+                      <p className="capability-focus">{row.focus}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="subsection" aria-labelledby="education-heading">
+              <h2 id="education-heading" className="subsection-heading">
+                Education and leadership
+              </h2>
+
+              <div className="ledger-list">
+                {EDUCATION.map((edu) => (
+                  <article key={edu.degree} className="ledger-row">
+                    <div className="ledger-aside">
+                      <div className="ledger-period tabular">{edu.period}</div>
+                    </div>
+                    <div className="ledger-main">
+                      <h3>{edu.degree}</h3>
+                      <div className="ledger-org">{edu.school}</div>
+                      <p className="ledger-summary">{edu.detail}</p>
+                    </div>
+                  </article>
+                ))}
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Contact CTA */}
         <section
           id="contact"
           className="section"
           aria-labelledby="contact-heading"
         >
           <div className="container">
-            <div className="contact-banner">
-              <div className="contact-copy">
-                <div className="section-tag mono">06 · Start a Conversation</div>
-                <h2 id="contact-heading" className="section-heading">
-                  Ready to ship from <em className="serif-accent">day one</em>.
+            <div className="contact-grid">
+              <div className="contact-main">
+                <h2 id="contact-heading">
+                  Ready to join your{" "}
+                  <span className="editorial-mark">engineering team</span>.
                 </h2>
-                <p>
-                  Available immediately for full-time remote or long-term
-                  contract software engineering roles (Full-Stack, Frontend, or
-                  Backend). Seamless international onboarding via Deel, Wise,
-                  Payoneer, or direct B2B invoice with full EU and US East Coast
-                  morning overlap.
+                <p className="contact-lead">
+                  I am open to full-time remote and long-term contract roles
+                  across Full-Stack, Backend, and Frontend engineering. I can
+                  start immediately and contract smoothly via Deel, Wise,
+                  Payoneer, or direct bank transfer.
                 </p>
 
-                <div className="cv-row">
+                <div className="hero-actions">
                   <a href={RESUME.href} download className="btn btn-primary">
-                    {RESUME.label} ↓
+                    {RESUME.label}
                   </a>
+                  <CopyEmailButton email={PERSON.email} />
                 </div>
               </div>
 
-              <div className="contact-card">
-                <div className="contact-card-head">
-                  <span className="mono contact-card-tag">Direct Channels</span>
-                  <span className="status-inline">
-                    <span className="status-dot" aria-hidden="true" />
-                    Replies &lt; 12h
-                  </span>
+              <dl className="contact-ledger" aria-label="Direct contact links">
+                <div className="contact-row">
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${PERSON.email}`} className="text-link">
+                      {PERSON.email}
+                    </a>
+                  </dd>
                 </div>
-                <div className="contact-links">
-                  <a
-                    href={`mailto:${PERSON.email}`}
-                    className="contact-link mono"
-                  >
-                    {PERSON.email}
-                  </a>
-                  <a
-                    href={PERSON.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link mono"
-                  >
-                    {PERSON.githubLabel} ↗
-                  </a>
-                  <a
-                    href={PERSON.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-link mono"
-                  >
-                    {PERSON.linkedinLabel} ↗
-                  </a>
-                  <a
-                    href="tel:+250789201073"
-                    className="contact-link mono tabular"
-                  >
-                    {PERSON.phone}
-                  </a>
+                <div className="contact-row">
+                  <dt>GitHub</dt>
+                  <dd>
+                    <a
+                      href={PERSON.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      {PERSON.githubLabel} ↗
+                    </a>
+                  </dd>
                 </div>
-                <CopyEmailButton email={PERSON.email} />
-              </div>
+                <div className="contact-row">
+                  <dt>LinkedIn</dt>
+                  <dd>
+                    <a
+                      href={PERSON.linkedinUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-link"
+                    >
+                      {PERSON.linkedinLabel} ↗
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact-row">
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href="tel:+250789201073" className="text-link tabular">
+                      {PERSON.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact-row">
+                  <dt>Location</dt>
+                  <dd>{PERSON.location}</dd>
+                </div>
+              </dl>
             </div>
           </div>
         </section>
@@ -362,10 +295,8 @@ export default function HomePage() {
 
       <footer className="site-footer">
         <div className="container footer-inner">
-          <span>
-            &copy; 2026 {PERSON.name} · Built with Next.js &amp; TypeScript
-          </span>
-          <span className="mono">{PERSON.location}</span>
+          <span>&copy; 2026 {PERSON.name}</span>
+          <span>{PERSON.location}</span>
         </div>
       </footer>
     </>

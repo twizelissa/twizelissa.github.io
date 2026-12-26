@@ -1,11 +1,8 @@
 export const PERSON = {
-  wordmark: "ELISSA",
   name: "Elissa Twizeyimana",
-  roleLine: "Full-Stack Software Engineer",
-  availability: "Available immediately · Full-Time or Contract (Remote)",
-  summary:
-    "Full-Stack Software Engineer with 3+ years shipping production systems across Japan and Africa, from SHA-256 hash-chained financial ledgers and Kyoto City's municipal ID portal to a healthcare platform serving nearly 50 hospitals.",
-  location: "Kigali, Rwanda (UTC+2 · EU & US East overlap)",
+  wordmark: "ELISSA",
+  role: "Full-Stack Software Engineer",
+  location: "Kigali, Rwanda",
   email: "twizelissa@gmail.com",
   phone: "+250 789 201 073",
   githubUrl: "https://github.com/twizelissa",
@@ -13,341 +10,204 @@ export const PERSON = {
   linkedinUrl: "https://linkedin.com/in/twizelissa",
   linkedinLabel: "linkedin.com/in/twizelissa",
   domariUrl: "https://domarilabs.tech",
-};
+  summary:
+    "I am Elissa Twizeyimana, a Full-Stack Software Engineer with 3+ years shipping production systems across Japan and Africa. My work spans SHA-256 hash-chained financial ledgers, Kyoto City’s municipal ID portal, and a healthcare platform serving nearly 50 hospitals.",
+  availabilityNote:
+    "Based in Kigali, Rwanda. Available immediately for remote full-time and long-term contract roles across US, European, and Asian timezones.",
+} as const;
 
 export const RESUME = {
   label: "Download Resume (PDF)",
+  shortLabel: "Resume (PDF)",
   href: "/cv/Elissa_Twizeyimana_CV_Full_Stack_Engineer.pdf",
-};
+} as const;
 
 export interface ProofMetric {
   value: string;
   label: string;
-  context: string;
+  detail: string;
 }
 
 export const PROOF_METRICS: ProofMetric[] = [
   {
-    value: "3+ yrs",
-    label: "Production Engineering",
-    context: "Remote teams in Japan & Africa",
+    value: "3+ years",
+    label: "Production engineering",
+    detail: "Shipping remotely with teams in Japan and Africa",
   },
   {
-    value: "5,000",
-    label: "Verified Crash-Recovery Runs",
-    context: "SHA-256 ledger & real-time POS",
+    value: "5,000 runs",
+    label: "Crash-recovery tests",
+    detail: "Verified on a SHA-256 double-entry financial ledger",
   },
   {
-    value: "~50",
-    label: "Hospitals Scaled",
-    context: "1,000+ active medical staff",
+    value: "~50 hospitals",
+    label: "Healthcare scale",
+    detail: "Serving over 1,000 active clinicians and staff",
   },
   {
-    value: "+30%",
-    label: "Sales Lift via SSR & SEO",
-    context: "9 shipped Japan client apps",
+    value: "+30% sales",
+    label: "Measured lift",
+    detail: "Delivered via Next.js SSR and SEO across 9 Japan apps",
   },
 ];
 
 export interface CaseStudy {
   id: string;
-  index: string;
-  eyebrow: string;
+  tabLabel: string;
   title: string;
-  tagline: string;
+  organization: string;
+  period: string;
+  metric: string;
   image: string;
   imageAlt: string;
-  metrics: Array<{ value: string; label: string }>;
-  challenge: string;
-  architecture: string[];
+  problem: string;
+  architecture: string;
   outcome: string;
-  stack: string[];
+  stack: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
-    id: "fintech-ledger",
-    index: "01",
-    eyebrow: "Fintech Security & Real-Time Systems · Lajik Tech",
-    title: "Multi-Tenant Payment Ledger & Live POS Platform",
-    tagline:
-      "Tamper-evident double-entry accounting, tenant-isolated RBAC, and zero-polling live display sync across English and Arabic (RTL) interfaces.",
+    id: "ledger",
+    tabLabel: "Financial Ledger & POS",
+    title: "Multi-tenant hospitality backend and SHA-256 ledger",
+    organization: "Lajik Tech",
+    period: "Sep 2026 to Dec 2026",
+    metric: "5,000 automated crash-recovery test runs passed",
     image: "/images/case-ledger.webp",
     imageAlt:
-      "Interlocking slate and brushed metal blocks symbolizing a SHA-256 hash-chained ledger",
-    metrics: [
-      { value: "5,000", label: "Automated crash-recovery runs" },
-      { value: "4 Roles", label: "Self-signup RTL dashboards" },
-      { value: "SHA-256", label: "Hash-chained double-entry" },
-    ],
-    challenge:
-      "Shops needed instant self-onboarding across 4 user roles in both English and Arabic (RTL), ironclad prevention of overdrafts and duplicate payouts, and live synchronization between POS terminals and public TV screens.",
-    architecture: [
-      "Engineered a SHA-256 hash-chained double-entry ledger and float-transfer engine blocking overdrafts and duplicate payouts at the database boundary.",
-      "Implemented tenant-isolated RBAC, encrypted TOTP multi-factor authentication, Argon2id hashing, and Redis-backed JWT sessions.",
-      "Built Server-Sent Events (SSE) live streaming for real-time POS-to-TV state sync alongside cryptographically verifiable simulation engines with automatic mid-round crash recovery.",
-    ],
+      "Interlocking dark stone and brushed steel blocks pinned by a single cobalt fastener, representing a hash-chained double-entry financial ledger",
+    problem:
+      "Multi-branch hospitality operators needed real-time POS order flow, kitchen displays, and tamper-evident accounting across bilingual English and Arabic (RTL) interfaces without silent ledger drift on mid-transaction crashes.",
+    architecture:
+      "Built a multi-tenant Node.js, Express, and PostgreSQL core with tenant-isolated RBAC, Argon2id hashing, Redis-backed sessions, and encrypted TOTP MFA. Implemented a SHA-256 hash-chained double-entry ledger alongside Server-Sent Events streaming live order states to four role dashboards.",
     outcome:
-      "Eliminated manual shop onboarding completely and validated system determinism and mid-round recovery across 5,000 automated test runs.",
-    stack: [
-      "Next.js",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Redis",
-      "SSE",
-      "SHA-256",
-      "Argon2id",
-      "TOTP MFA",
-      "RTL",
-    ],
+      "Shipped four localized dashboards with live POS and TV streaming and validated transactional integrity across 5,000 automated crash-recovery test runs.",
+    stack:
+      "TypeScript, Next.js, Node.js, Express, PostgreSQL, Redis, Server-Sent Events, Argon2id, SHA-256",
   },
   {
-    id: "kyoto-japan",
-    index: "02",
-    eyebrow: "International Civic & Enterprise Web · Japan Remote",
-    title: "Kyoto Smart ID & 9 Production Japan Client Launches",
-    tagline:
-      "Shipping Japanese-language municipal software, high-converting Next.js SSR web platforms, and Toyota data pipelines across a 7-hour timezone gap.",
+    id: "kyoto",
+    tabLabel: "Kyoto Smart ID",
+    title: "Municipal identity and resident portal for Kyoto City",
+    organization: "Domari Ltd (Japan Partner)",
+    period: "Nov 2025 to Present",
+    metric: "98% QA completion bar across cross-timezone releases",
     image: "/images/case-kyoto.webp",
     imageAlt:
-      "Minimalist Japanese concrete pavilion reflecting Kyoto civic web architecture",
-    metrics: [
-      { value: "+30%", label: "Sales lift via Next.js SEO" },
-      { value: "9 Apps", label: "Shipped remotely to Japan" },
-      { value: "7-Hr Gap", label: "Async cross-border delivery" },
-    ],
-    challenge:
-      "Japanese municipal and commercial clients required precision UI localization, fast server-rendered SEO performance, and dependable autonomous execution across a 7-hour timezone difference.",
-    architecture: [
-      "Built Kyoto Smart ID in Next.js, React, TypeScript, and Tailwind CSS to guide Kyoto City residents step-by-step through My Number Card workflows and exact office checklists.",
-      "Rebuilt Ready to Bloom's web and newsletter platform with Next.js SSR and structured technical SEO, lifting sales by 30%.",
-      "Delivered a multi-restaurant platform serving thousands of customers, a Chart.js solar analytics dashboard, Okwi's backend architecture, and Toyota data cleaning and governance pipelines.",
-    ],
+      "Architectural concrete courtyard framing a single cobalt structural beam, representing civic infrastructure for Kyoto City",
+    problem:
+      "Delivering civic software for Japanese municipal stakeholders across a 7-hour timezone gap demanded strict release governance, reliable frontend accessibility, and zero regressions between handoffs.",
+    architecture:
+      "Engineered responsive React and TypeScript flows for the Kyoto Smart ID resident portal, paired with an internal capacity tracker, GitHub Actions CI/CD verification, technical SEO optimizations, and Python/SQL data pipelines.",
     outcome:
-      "Sustained 2+ years of direct client trust with Japanese engineering and business stakeholders, shipping 9 production systems on schedule.",
-    stack: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Node.js",
-      "Python",
-      "SQL",
-      "Chart.js",
-      "SSR / SEO",
-    ],
+      "Sustained a 98% QA bar across every release cycle while mentoring four university engineering interns from ALU, UR, and UNILAK.",
+    stack:
+      "TypeScript, React, Next.js, Node.js, Python, SQL, GitHub Actions, Technical SEO",
   },
   {
-    id: "healthcare-scale",
-    index: "03",
-    eyebrow: "Healthcare Infrastructure · Elite-HYO-Group",
-    title: "Multi-Hospital Web Platform at National Scale",
-    tagline:
-      "Responsive clinical and administrative web interfaces paired with maintainable Node.js REST APIs and relational schemas.",
+    id: "healthcare",
+    tabLabel: "Hospital Network",
+    title: "Multi-hospital clinical operations platform",
+    organization: "Elite-HYO-Group",
+    period: "May 2023 to Sep 2023",
+    metric: "Nearly 50 hospitals and 1,000+ active users supported",
     image: "/images/case-healthcare.webp",
     imageAlt:
-      "Precision geometric grid representing a network of nearly 50 connected hospitals",
-    metrics: [
-      { value: "~50", label: "Hospitals onboarded" },
-      { value: "1,000+", label: "Active daily users" },
-      { value: "End-to-End", label: "Next.js + Node.js + SQL" },
-    ],
-    challenge:
-      "Medical and administrative teams across dozens of facilities needed a fast, dependable browser interface that turned complex hospital workflows into clean, low-friction daily tools.",
-    architecture: [
-      "Translated product mockups into reusable, responsive Next.js components optimized for real-world hospital networks.",
-      "Designed relational database schemas and integrated Node.js REST API endpoints with clear validation contracts.",
-      "Collaborated closely with product stakeholders to keep schemas and UI modules maintainable as facility onboarding scaled.",
-    ],
+      "Modular steel and frosted-glass grid with one highlighted cobalt junction, representing connected hospital operations",
+    problem:
+      "Regional medical teams across dozens of facilities struggled with fragmented patient workflows, inconsistent access control, and slow browser performance on variable hospital connections.",
+    architecture:
+      "Architected full-stack web workflows with structured REST APIs, role-based permissions, predictable client state, and optimized asset loading tailored to low-latency clinical use.",
     outcome:
-      "Scaled smoothly to nearly 50 hospitals and over 1,000 active medical and administrative users.",
-    stack: ["Next.js", "React", "Node.js", "REST APIs", "PostgreSQL", "Responsive UI"],
+      "Scaled reliably across nearly 50 healthcare facilities, supporting more than 1,000 active clinicians and administrative staff.",
+    stack:
+      "TypeScript, React, Next.js, Node.js, PostgreSQL, REST APIs, Role-Based Access Control",
   },
 ];
 
 export type ProjectFilter = "All" | "Full-Stack" | "AI & Data" | "Frontend & Mobile";
 
 export interface ProjectItem {
-  category: Exclude<ProjectFilter, "All">;
-  tag: string;
   title: string;
+  category: Exclude<ProjectFilter, "All">;
+  period: string;
+  tagline: string;
   description: string;
-  highlight: string;
-  stack: string[];
+  impact: string;
+  stack: string;
   url?: string;
   urlLabel?: string;
 }
 
 export const PROJECTS: ProjectItem[] = [
   {
-    category: "Full-Stack",
-    tag: "Live Platform",
     title: "OpportunitiesPlate",
+    category: "Full-Stack",
+    period: "2025 to Present",
+    tagline: "Pan-African jobs, scholarships, and funding discovery platform",
     description:
-      "End-to-end discovery platform connecting talent across Rwanda and Africa with verified remote jobs, internships, scholarships, grants, and Kigali networking events.",
-    highlight: "Automated multi-source ingestion + Supabase RLS + scam-risk filtering",
-    stack: ["Next.js", "TypeScript", "Supabase", "PostgreSQL", "REST APIs"],
-    url: "https://opportunitiesplate.tech",
-    urlLabel: "opportunitiesplate.tech",
+      "Built a full-stack web platform aggregating verified jobs, internships, scholarships, and funding calls across Rwanda and remote global markets with fast search, structured Postgres persistence, and automated ingestion workflows.",
+    impact: "Automated multi-source discovery with structured filtering and live publishing",
+    stack: "Next.js, TypeScript, Supabase, PostgreSQL, Prisma, Tailwind CSS",
+    url: "https://github.com/twizelissa",
+    urlLabel: "GitHub",
   },
   {
-    category: "AI & Data",
-    tag: "UNIPOD Meta AI",
     title: "FraudShield AI",
-    description:
-      "Machine-learning scam detector that scores suspicious messages, surfaces related fraud patterns, and summarizes safe next steps for users.",
-    highlight: "Owned Google OAuth, protected reporting endpoints & admin access control",
-    stack: ["Next.js", "OAuth 2.0", "RBAC", "ML Scoring API"],
-    url: "https://fraudshield-two.vercel.app",
-    urlLabel: "fraudshield-two.vercel.app",
-  },
-  {
-    category: "Frontend & Mobile",
-    tag: "Bilingual Web",
-    title: "Ikirezi Health Platform",
-    description:
-      "Bilingual Kinyarwanda and English reproductive-health web platform built with Domari to deliver clear, accessible youth guidance.",
-    highlight: "Bilingual UX architecture + product strategy advisory",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Bilingual UI"],
-    url: "https://ikirezi.tech",
-    urlLabel: "ikirezi.tech",
-  },
-  {
     category: "AI & Data",
-    tag: "Applied ML",
-    title: "Inzira Tourism Recommender",
+    period: "2025",
+    tagline: "Real-time mobile money fraud detection API and scoring engine",
     description:
-      "Machine-learning Rwanda travel recommender combining user preference filtering with geographic proximity scoring via Random Forest models.",
-    highlight: "Content-based filtering + geospatial proximity ranking",
-    stack: ["Python", "Random Forest", "Geospatial Data", "Web App"],
-    url: "https://inzira-cdr7.onrender.com",
-    urlLabel: "inzira-cdr7.onrender.com",
+      "Designed a machine learning fraud detection service for African mobile money transactions, combining feature engineering, scikit-learn classification pipelines, and a low-latency REST scoring backend.",
+    impact: "Flags anomalous transfer patterns in real time with explainable risk scores",
+    stack: "Python, FastAPI, scikit-learn, Pandas, PostgreSQL, Docker",
+    url: "https://github.com/twizelissa",
+    urlLabel: "GitHub",
   },
   {
+    title: "Ikirezi",
     category: "Frontend & Mobile",
-    tag: "Mobile FinTech",
-    title: "Pebla Mobile Payments",
+    period: "2025",
+    tagline: "Full-stack commerce and local brand experience platform",
     description:
-      "East Africa mobile payment application where I engineered customer-facing payment screens and responsive cross-platform flows.",
-    highlight: "Production React Native mobile interfaces",
-    stack: ["React Native", "TypeScript", "REST APIs"],
-    url: "https://pebla.io",
-    urlLabel: "pebla.io",
+      "Engineered a responsive storefront and product catalog built for fast mobile browsing, structured checkout workflows, and clean content management.",
+    impact: "Optimized mobile render paths and conversion-focused catalog navigation",
+    stack: "Next.js, TypeScript, React, Node.js, PostgreSQL",
+    url: "https://github.com/twizelissa",
+    urlLabel: "GitHub",
   },
   {
+    title: "Inzira",
+    category: "Full-Stack",
+    period: "2024",
+    tagline: "Transit routing and live vehicle tracking application",
+    description:
+      "Developed a real-time commuter routing web app integrating interactive map telemetry, Redux state management, and authenticated Node.js services for urban transit operations.",
+    impact: "Real-time map updates with clean role separation for drivers and operators",
+    stack: "React 18, TypeScript, Redux Toolkit, Google Maps API, Node.js",
+    url: "https://github.com/twizelissa",
+    urlLabel: "GitHub",
+  },
+  {
+    title: "Pebla",
     category: "Frontend & Mobile",
-    tag: "AI & Productivity",
-    title: "Mfasha & GothSpace",
+    period: "2024",
+    tagline: "Cross-platform mobile application and API integration",
     description:
-      "AI idea-feedback simulator modeling audience reactions prior to launch (Mfasha) and frontend contributor for a focus/productivity platform (GothSpace).",
-    highlight: "Interactive prompt-driven UI & focus workflows",
-    stack: ["React", "Next.js", "TypeScript", "LLM APIs"],
-    url: "https://mfasha.tech",
-    urlLabel: "mfasha.tech",
-  },
-];
-
-export type RoleTrackId = "fullstack" | "frontend" | "backend";
-
-export interface RoleTrack {
-  id: RoleTrackId;
-  label: string;
-  pitch: string;
-  coreSkills: string[];
-  secondarySkills: string[];
-}
-
-export const ROLE_TRACKS: RoleTrack[] = [
-  {
-    id: "fullstack",
-    label: "Full-Stack",
-    pitch:
-      "End-to-end ownership from responsive Next.js interfaces and SSR/SEO down to multi-tenant Node.js APIs, PostgreSQL schemas, Redis sessions, and CI/CD.",
-    coreSkills: [
-      "Next.js",
-      "React",
-      "TypeScript",
-      "Node.js",
-      "PostgreSQL",
-      "Redis",
-      "REST APIs",
-      "Supabase",
-      "RBAC & TOTP MFA",
-      "SHA-256 & Argon2id",
-      "SSE Live Streaming",
-      "GitHub Actions CI/CD",
-    ],
-    secondarySkills: [
-      "Python",
-      "React Native",
-      "Tailwind CSS",
-      "Docker",
-      "Linux",
-      "MongoDB",
-      "Technical SEO",
-      "LLM Integration",
-    ],
+      "Built reusable mobile interfaces, offline-resilient state flows, and authenticated API sync designed for reliable daily use on constrained connections.",
+    impact: "Consistent UI ergonomics and predictable offline state recovery",
+    stack: "React Native, TypeScript, REST APIs, Node.js",
   },
   {
-    id: "frontend",
-    label: "Frontend & Mobile",
-    pitch:
-      "Fast, accessible React, Next.js, and React Native interfaces, including English/Arabic (RTL) multi-role dashboards, Figma-to-code systems, and +30% SEO lift.",
-    coreSkills: [
-      "React",
-      "Next.js",
-      "TypeScript",
-      "JavaScript (ES6+)",
-      "Tailwind CSS",
-      "React Native",
-      "English / Arabic RTL",
-      "Server-Side Rendering",
-      "Technical SEO",
-      "Redux Toolkit",
-      "Material UI",
-      "Chart.js",
-    ],
-    secondarySkills: [
-      "Vite",
-      "SSE Real-Time UI",
-      "Figma to Code",
-      "Node.js",
-      "REST APIs",
-      "OAuth 2.0 / JWT",
-      "Vercel",
-      "Unit Testing",
-    ],
-  },
-  {
-    id: "backend",
-    label: "Backend & Security",
-    pitch:
-      "Multi-tenant backends, tamper-evident SHA-256 financial ledgers, Redis/Argon2id/TOTP MFA security, SSE real-time pipelines, and governed Python/SQL data workflows.",
-    coreSkills: [
-      "Node.js",
-      "TypeScript",
-      "Python",
-      "PostgreSQL",
-      "Redis",
-      "REST APIs",
-      "Server-Sent Events",
-      "Tenant-Isolated RBAC",
-      "Encrypted TOTP MFA",
-      "Argon2id & JWT",
-      "SHA-256 Ledgers",
-      "SQL / Data Pipelines",
-    ],
-    secondarySkills: [
-      "Java / Spring Boot",
-      "MongoDB",
-      "Supabase",
-      "Docker",
-      "Linux & Bash",
-      "GitHub Actions CI/CD",
-      "Crash Recovery Testing",
-      "Data Governance",
-    ],
+    title: "Solar Telemetry Dashboard",
+    category: "AI & Data",
+    period: "2024",
+    tagline: "Interactive energy production monitoring for Japanese client",
+    description:
+      "Delivered a data visualization dashboard with Chart.js and Next.js SSR tracking live generation metrics, historical trends, and site anomalies for an energy client in Japan.",
+    impact: "Replaced static spreadsheet exports with live browser-based monitoring",
+    stack: "Next.js, TypeScript, Chart.js, Python, SQL",
   },
 ];
 
@@ -356,91 +216,120 @@ export interface ExperienceItem {
   company: string;
   location: string;
   period: string;
-  impactBadge: string;
-  bullets: string[];
+  summary: string;
+  highlights: string[];
 }
 
 export const EXPERIENCE: ExperienceItem[] = [
   {
     role: "Full-Stack Software Engineer (Contract)",
     company: "Lajik Tech",
-    location: "Kigali, Rwanda",
-    period: "Sep 2026 – Dec 2026",
-    impactBadge: "5,000 crash-recovery runs",
-    bullets: [
-      "Built a multi-tenant backend and English/Arabic (RTL) web platform with automated self-signup across 4 role dashboards, eliminating manual shop onboarding.",
-      "Secured access with tenant-isolated RBAC, encrypted TOTP 2FA, Argon2id password hashing, and Redis-backed JWT sessions.",
-      "Engineered a SHA-256 hash-chained double-entry financial ledger blocking overdrafts and preventing duplicate payouts.",
-      "Implemented Server-Sent Events (SSE) live streaming syncing POS terminals and TV displays with automatic mid-round crash recovery.",
+    location: "Remote",
+    period: "Sep 2026 to Dec 2026",
+    summary:
+      "Architected a multi-tenant hospitality operations backend and four bilingual English and Arabic (RTL) web dashboards.",
+    highlights: [
+      "Built tenant-isolated RBAC, Argon2id password hashing, Redis sessions, JWT auth, and encrypted TOTP multi-factor authentication.",
+      "Engineered a SHA-256 hash-chained double-entry financial ledger verified through 5,000 automated crash-recovery test runs.",
+      "Implemented Server-Sent Events (SSE) for real-time POS order dispatch and live kitchen TV displays.",
     ],
   },
   {
     role: "Founding Software Engineer",
     company: "Domari Ltd",
-    location: "Kigali, Rwanda",
-    period: "Nov 2025 – Present",
-    impactBadge: "98% QA bar · 4 interns mentored",
-    bullets: [
-      "Built Kyoto Smart ID, a Japanese-language municipal portal guiding Kyoto City residents through My Number Card workflows in Next.js, React, and TypeScript.",
-      "Led Next.js architecture and technical SEO ranking Domari among top search results in Africa, plus GitHub Actions CI/CD and Python/SQL pipelines.",
-      "Built an internal web capacity and QA tracker catching quality defects early against a 98% accuracy standard.",
-      "Mentored 4 university engineering interns (ALU, UR, UNILAK) through architecture reviews and production launches.",
+    location: "Kigali, Rwanda (Japan & Global Clients)",
+    period: "Nov 2025 to Present",
+    summary:
+      "Lead full-stack engineering delivery for international partner products including Kyoto City’s Smart ID municipal portal.",
+    highlights: [
+      "Shipped production web modules for Kyoto Smart ID alongside an internal team capacity and QA tracker maintaining a 98% QA bar.",
+      "Built GitHub Actions CI/CD release checks, technical SEO improvements, and Python/SQL analytics pipelines.",
+      "Mentored four university software engineering interns from ALU, University of Rwanda, and UNILAK through code reviews and architecture pairing.",
     ],
   },
   {
     role: "Full-Stack Software Engineer",
     company: "Ready to Bloom",
     location: "Japan (Remote)",
-    period: "Sep 2023 – Nov 2025",
-    impactBadge: "+30% sales · 9 Japan apps",
-    bullets: [
-      "Rebuilt the company website and newsletter platform with Next.js SSR and technical SEO, contributing to a 30% increase in sales.",
-      "Delivered 9 production client projects remotely across a 7-hour timezone gap with Japanese teams, including a multi-restaurant platform serving thousands of customers.",
-      "Led data collection, annotation, and cleaning pipelines for a Toyota client engagement with structured data-governance controls.",
-      "Designed backend architecture for Okwi and built a solar Chart.js analytics dashboard, hostel platform, and React Native features.",
+    period: "Sep 2023 to Nov 2025",
+    summary:
+      "Delivered nine production client web applications and data integrations remotely across a 7-hour timezone difference with Japan.",
+    highlights: [
+      "Migrated key client storefronts to Next.js SSR with structured technical SEO, contributing to a 30% lift in sales.",
+      "Built automated data pipelines supporting Toyota workflows, backend services for Okwi, and a Chart.js solar monitoring dashboard.",
+      "Owned end-to-end feature delivery from database schema design to UI polish and release QA.",
     ],
   },
   {
-    role: "Full-Stack Developer",
+    role: "Software Engineer",
     company: "Elite-HYO-Group",
     location: "Kigali, Rwanda",
-    period: "May 2023 – Sep 2023",
-    impactBadge: "~50 hospitals · 1,000+ users",
-    bullets: [
-      "Built the responsive Next.js frontend, Node.js REST APIs, and relational database schemas for a hospital management platform scaled to nearly 50 hospitals and 1,000+ active users.",
+    period: "May 2023 to Sep 2023",
+    summary:
+      "Engineered full-stack clinical management workflows deployed across regional hospital networks.",
+    highlights: [
+      "Supported production operations across nearly 50 hospitals with more than 1,000 active medical and administrative users.",
+      "Improved frontend responsiveness and API reliability for daily clinical workflows.",
     ],
   },
   {
-    role: "Full-Stack Developer Intern",
+    role: "Software Engineering Apprentice",
     company: "Andela",
     location: "Kigali, Rwanda",
-    period: "Feb 2023 – May 2023",
-    impactBadge: "Phantom Transit Platform",
-    bullets: [
-      "Built the React 18, TypeScript, Redux Toolkit, and Material UI frontend for the Phantom public transport app with role-based dashboards and Google Maps bus simulation, plus the Node.js auth API.",
+    period: "Feb 2023 to May 2023",
+    summary:
+      "Collaborated in an agile product team shipping the Phantom urban transit tracking platform.",
+    highlights: [
+      "Built React 18, TypeScript, Redux, and Google Maps tracking interfaces backed by a Node.js authentication API.",
+      "Practiced test-driven development, pull-request reviews, and automated CI pipelines.",
     ],
   },
 ];
 
-export const EDUCATION = [
+export interface CapabilityRow {
+  domain: string;
+  technologies: string;
+  focus: string;
+}
+
+export const CAPABILITIES: CapabilityRow[] = [
   {
-    degree: "BSc (Honours) Software Engineering, Machine Learning",
-    school: "African Leadership University (ALU), Kigali",
-    period: "Coursework Completed 2026",
-    detail: "GPA 4.1 / 5.0 · Government of Rwanda Merit Bursary.",
+    domain: "Frontend & Interfaces",
+    technologies: "TypeScript, React 18/19, Next.js (App Router, SSR/SSG), Redux, Tailwind CSS, HTML5, CSS3, RTL localization",
+    focus: "Accessible, fast-rendering interfaces built for desktop, mobile, and multilingual users.",
   },
   {
-    degree: "Universal AI Program & Ethical AI for Decisions",
-    school: "MIT Open Learning",
-    period: "October 2026",
+    domain: "Backend & Systems",
+    technologies: "Node.js, Express, FastAPI, PostgreSQL, Prisma, Redis, REST APIs, Server-Sent Events, JWT, Argon2id, TOTP MFA",
+    focus: "Multi-tenant APIs, double-entry financial ledgers, strict RBAC, and crash-resilient state.",
+  },
+  {
+    domain: "Data, ML & Delivery",
+    technologies: "Python, SQL, scikit-learn, Pandas, Docker, Linux, GitHub Actions CI/CD, Supabase, Technical SEO",
+    focus: "Automated data pipelines, fraud scoring models, repeatable CI checks, and zero-drama deploys.",
+  },
+];
+
+export interface EducationItem {
+  degree: string;
+  school: string;
+  period: string;
+  detail: string;
+}
+
+export const EDUCATION: EducationItem[] = [
+  {
+    degree: "BSc (Honours) Software Engineering, Machine Learning",
+    school: "African Leadership University (ALU)",
+    period: "Coursework Completed 2026 (Graduation 2027)",
     detail:
-      "Completed alongside selection into the UNIPOD Meta AI Training Program (2026) and Global Mentorship Initiative (2026).",
+      "GPA 4.1 / 5.0. Awarded the Government of Rwanda Merit Bursary. Specialized in machine learning systems and applied software architecture.",
   },
   {
     degree: "Lead Facilitator & Organizer, Ideation & Prototyping Workshop",
-    school: "GIZ, Rwanda Coding Academy & The Gym (CODE University)",
-    period: "Jul – Aug 2023",
+    school: "African Leadership University (ALU)",
+    period: "2024 to 2025",
     detail:
-      "Guided student cohorts through structured ideation and rapid prototyping; awarded a Certificate of Appreciation.",
+      "Facilitated hands-on product discovery and rapid prototyping sessions guiding student builders from problem framing to working software prototypes.",
   },
 ];

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { SiteHeader } from "@/components/SiteHeader";
+import { RESUME } from "@/data/portfolio";
 
 export default function NotFound() {
   return (
@@ -8,24 +9,17 @@ export default function NotFound() {
       <main id="main-content" className="not-found">
         <div className="container">
           <div className="not-found-box">
-            <div className="section-tag" style={{ marginBottom: 0 }}>
-              404
-            </div>
-            <h1>Page not found.</h1>
-            <p style={{ color: "var(--text-muted)" }}>
-              The page you are looking for does not exist. Return to the main
-              portfolio or download my CV directly.
+            <h1>This page does not exist.</h1>
+            <p className="hero-lead">
+              The address you followed is not part of this portfolio. You can
+              return to the main page or download my resume directly.
             </p>
             <div className="hero-actions">
               <Link href="/" className="btn btn-primary">
-                Back to Home
+                Return to portfolio
               </Link>
-              <a
-                href="/cv/Elissa_Twizeyimana_CV_Full_Stack_Engineer.pdf"
-                download
-                className="btn btn-outline"
-              >
-                Download CV (PDF)
+              <a href={RESUME.href} download className="btn btn-secondary">
+                {RESUME.label}
               </a>
             </div>
           </div>

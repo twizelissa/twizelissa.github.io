@@ -1,98 +1,83 @@
 "use client";
 
 import { useState } from "react";
-import { CASE_STUDIES, type CaseStudy } from "@/data/portfolio";
+import { CASE_STUDIES } from "@/data/portfolio";
 
 export function CaseStudiesShowcase() {
-  const [activeId, setActiveId] = useState<string>(CASE_STUDIES[0].id);
-  const active: CaseStudy =
-    CASE_STUDIES.find((c) => c.id === activeId) || CASE_STUDIES[0];
+  const [activeId, setActiveId] = useState(CASE_STUDIES[0].id);
+  const current =
+    CASE_STUDIES.find((item) => item.id === activeId) ?? CASE_STUDIES[0];
 
   return (
-    <div className="cases-shell">
-      <div className="case-tabs" role="tablist" aria-label="Flagship case studies">
-        {CASE_STUDIES.map((cs) => {
-          const isActive = cs.id === active.id;
+    <div className="case-showcase">
+      <div
+        className="case-tabs"
+        role="tablist"
+        aria-label="Production case studies"
+      >
+        {CASE_STUDIES.map((study) => {
+          const isActive = study.id === current.id;
           return (
             <button
-              key={cs.id}
+              key={study.id}
               type="button"
               role="tab"
               aria-selected={isActive}
-              aria-controls={`panel-${cs.id}`}
-              id={`tab-${cs.id}`}
-              className={`case-tab ${isActive ? "is-active" : ""}`}
-              onClick={() => setActiveId(cs.id)}
+              aria-controls={`case-panel-${study.id}`}
+              id={`case-tab-${study.id}`}
+              className={isActive ? "case-tab case-tab-active" : "case-tab"}
+              onClick={() => setActiveId(study.id)}
             >
-              <span className="case-tab-num mono">{cs.index}</span>
-              <span className="case-tab-body">
-                <span className="case-tab-title">{cs.title}</span>
-                <span className="case-tab-sub">{cs.eyebrow}</span>
-              </span>
+              <span className="case-tab-title">{study.tabLabel}</span>
+              <span className="case-tab-org">{study.organization}</span>
             </button>
           );
         })}
       </div>
 
       <article
-        id={`panel-${active.id}`}
         role="tabpanel"
-        aria-labelledby={`tab-${active.id}`}
-        className="case-stage"
+        id={`case-panel-${current.id}`}
+        aria-labelledby={`case-tab-${current.id}`}
+        className="case-panel"
       >
-        <div className="case-visual-col">
-          <div className="case-media">
-            <img
-              src={active.image}
-              alt={active.imageAlt}
-              width={1280}
-              height={720}
-              loading="lazy"
-            />
-            <span className="case-index-badge mono">CASE {active.index}</span>
-          </div>
-
-          <div className="case-metrics-grid">
-            {active.metrics.map((m) => (
-              <div key={m.label} className="case-metric">
-                <div className="case-metric-val mono tabular">{m.value}</div>
-                <div className="case-metric-lbl">{m.label}</div>
-              </div>
-            ))}
-          </div>
+        <div className="case-media">
+          <img
+            src={current.image}
+            alt={current.imageAlt}
+            width={1344}
+            height={756}
+            className="case-img"
+          />
         </div>
 
-        <div className="case-detail-col">
-          <div className="case-eyebrow mono">{active.eyebrow}</div>
-          <h3 className="case-title">{active.title}</h3>
-          <p className="case-tagline">{active.tagline}</p>
-
-          <div className="case-block">
-            <div className="case-block-label mono">01 · Challenge</div>
-            <p className="case-block-text">{active.challenge}</p>
+        <div className="case-body">
+          <div className="case-meta tabular">
+            <span>{current.organization}</span>
+            <span>{current.period}</span>
           </div>
 
-          <div className="case-block">
-            <div className="case-block-label mono">02 · Engineering Architecture</div>
-            <ul className="case-arch-list">
-              {active.architecture.map((line) => (
-                <li key={line.slice(0, 28)}>{line}</li>
-              ))}
-            </ul>
-          </div>
+          <h3 className="case-title">{current.title}</h3>
+          <p className="case-metric">{current.metric}</p>
 
-          <div className="case-outcome">
-            <span className="case-outcome-label mono">Verified Outcome</span>
-            <p>{active.outcome}</p>
-          </div>
-
-          <ul className="chip-row" aria-label="Technologies used">
-            {active.stack.map((tech) => (
-              <li key={tech} className="mono-chip mono">
-                {tech}
-              </li>
-            ))}
-          </ul>
+          <dl className="case-specs">
+            <div className="case-spec-row">
+              <dt>Challenge</dt>
+              <dd>{current.problem}</dd>
+            </div>
+            <div className="case-spec-row">
+              <dt>Architecture</dt>
+              <dd>{current.architecture}</dd>
+            </div>
+            <div className="case-spec-row">
+              <dt>Outcome</dt>
+              <dd>{current.outcome}</dd>
+            </div>
+            <div className="case-spec-row">
+              <dt>Stack</dt>
+              <dd>{current.stack}</dd>
+            </div>
+          </dl>
         </div>
       </article>
     </div>
