@@ -27,6 +27,19 @@ export const PORTRAIT_TAGS = [
   { position: "br", text: "Full-Stack, Frontend & Backend" },
 ] as const;
 
+export const SERVICES: string[] = [
+  "Application Development",
+  "Web Development",
+  "Web Design",
+  "Android Development",
+  "Cloud Management",
+  "Database Development",
+  "Mobile Application Development",
+  "SaaS Development",
+  "Software Testing",
+  "Backup & Recovery Systems",
+];
+
 export const CORE_TECHNOLOGIES: string[] = [
   "TypeScript",
   "Next.js",

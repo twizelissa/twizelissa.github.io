@@ -8,6 +8,7 @@ import {
   PERSON,
   PORTRAIT_TAGS,
   RESUME,
+  SERVICES,
 } from "@/data/portfolio";
 
 export default function HomePage() {
@@ -17,18 +18,91 @@ export default function HomePage() {
 
       <main id="main-content">
         <section className="hero" aria-labelledby="hero-heading">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <h1 id="hero-heading">
-                Need an engineer{" "}
-                <span className="editorial-mark">who ships?</span> Meet{" "}
-                {PERSON.name}.
-              </h1>
+          <div className="container">
+            <div className="hero-grid">
+              <div className="hero-copy">
+                <h1 id="hero-heading">
+                  Need an engineer{" "}
+                  <span className="editorial-mark">who ships?</span> Meet{" "}
+                  {PERSON.name}.
+                </h1>
 
-              <p className="hero-subtitle">{PERSON.subtitle}</p>
+                <p className="hero-subtitle">{PERSON.subtitle}</p>
 
-              <div className="hero-stack" aria-label="Technologies">
-                <div className="hero-stack-label">Technologies</div>
+                <div className="hero-actions">
+                  <a href="#contact" className="btn btn-primary">
+                    Contact Me
+                  </a>
+                  <a href={RESUME.href} download className="btn btn-secondary">
+                    {RESUME.label}
+                  </a>
+                </div>
+
+                <div className="hero-links">
+                  <a
+                    href={PERSON.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    GitHub ↗
+                  </a>
+                  <a
+                    href={PERSON.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-link"
+                  >
+                    LinkedIn ↗
+                  </a>
+                  <a href={`mailto:${PERSON.email}`} className="text-link">
+                    {PERSON.email}
+                  </a>
+                </div>
+              </div>
+
+              <div
+                className="portrait-orbit"
+                aria-label="Availability and role overview"
+              >
+                <div className="portrait-circle-frame">
+                  <img
+                    src="/images/elissa-portrait.webp"
+                    alt="Portrait of Elissa Twizeyimana"
+                    width={618}
+                    height={991}
+                    fetchPriority="high"
+                    className="portrait-circle-img"
+                  />
+                </div>
+
+                <ul className="orbit-tags">
+                  {PORTRAIT_TAGS.map((tag) => (
+                    <li
+                      key={tag.position}
+                      className={`orbit-tag orbit-tag-${tag.position}`}
+                    >
+                      {tag.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+
+            <div className="capabilities-band" aria-label="Services and technologies">
+              <div className="capability-col">
+                <h2 className="capability-heading">Services</h2>
+                <ul className="tech-grid">
+                  {SERVICES.map((service) => (
+                    <li key={service} className="tech-item">
+                      {service}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              <div className="capability-col">
+                <h2 className="capability-heading">Technologies</h2>
                 <ul className="tech-grid">
                   {CORE_TECHNOLOGIES.map((tech) => (
                     <li key={tech} className="tech-item">
@@ -37,64 +111,6 @@ export default function HomePage() {
                   ))}
                 </ul>
               </div>
-
-              <div className="hero-actions">
-                <a href="#contact" className="btn btn-primary">
-                  Contact Me
-                </a>
-                <a href={RESUME.href} download className="btn btn-secondary">
-                  {RESUME.label}
-                </a>
-              </div>
-
-              <div className="hero-links">
-                <a
-                  href={PERSON.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  GitHub ↗
-                </a>
-                <a
-                  href={PERSON.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-link"
-                >
-                  LinkedIn ↗
-                </a>
-                <a href={`mailto:${PERSON.email}`} className="text-link">
-                  {PERSON.email}
-                </a>
-              </div>
-            </div>
-
-            <div
-              className="portrait-orbit"
-              aria-label="Availability and role overview"
-            >
-              <div className="portrait-circle-frame">
-                <img
-                  src="/images/elissa-portrait.webp"
-                  alt="Portrait of Elissa Twizeyimana"
-                  width={618}
-                  height={991}
-                  fetchPriority="high"
-                  className="portrait-circle-img"
-                />
-              </div>
-
-              <ul className="orbit-tags">
-                {PORTRAIT_TAGS.map((tag) => (
-                  <li
-                    key={tag.position}
-                    className={`orbit-tag orbit-tag-${tag.position}`}
-                  >
-                    {tag.text}
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </section>
