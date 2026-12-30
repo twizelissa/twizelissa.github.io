@@ -310,11 +310,4 @@ export const EDUCATION: EducationItem[] = [
     period: "Oct 2026",
     detail: "Applied artificial intelligence foundations and responsible design.",
   },
-  {
-    degree: "High School Diploma, Software Programming & Cybersecurity",
-    school: "Rwanda Coding Academy, Nyabihu",
-    period: "2019 to 2022",
-    detail:
-      "Software programming, embedded systems, and cybersecurity. Returned in 2023 as Lead Facilitator for GIZ / RCA / The Gym Prototyping Workshop.",
-  },
 ];
